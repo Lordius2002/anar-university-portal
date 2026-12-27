@@ -1,0 +1,454 @@
+/* ==============================
+   ANAR UNIVERSITY HEADER
+============================== */
+
+.au-header-shell {
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+}
+
+/* TOP BAR */
+
+.au-topbar {
+  background: #0b1c2a;
+  color: #c7d0d7;
+}
+
+.au-topbar-inner {
+  width: min(1320px, 90%);
+  min-height: 36px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.au-topbar-label {
+  font-size: 10px;
+  color: #d7c39c;
+}
+
+.au-topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.au-topbar-links a {
+  color: #c7d0d7;
+  font-size: 10px;
+  transition: color .2s ease;
+}
+
+.au-topbar-links a:hover {
+  color: #e2c58e;
+}
+
+/* MAIN HEADER */
+
+.au-header {
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #e8e5df;
+  box-shadow: 0 5px 24px rgba(12,28,42,.045);
+}
+
+.au-header-main {
+  width: min(1320px, 90%);
+  height: 88px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* BRAND */
+
+.au-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.au-brand-mark {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(145deg,#203f56,#0b1e2e);
+  border: 1px solid #c5a46d;
+  border-radius: 13px;
+
+  color: #e8d7b4;
+  font: 29px Georgia,serif;
+}
+
+.au-brand-copy strong {
+  display: block;
+  color: #14283b;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.au-brand-copy small {
+  display: block;
+  margin-top: 5px;
+  color: #9a8968;
+  font: 9px Georgia,serif;
+  letter-spacing: 1.5px;
+}
+
+/* HEADER ACTIONS */
+
+.au-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.au-portal-button {
+  padding: 13px 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  border-radius: 9px;
+  background: #142b3f;
+  color: #fff;
+
+  font-size: 11px;
+  font-weight: 700;
+  transition: .25s ease;
+}
+
+.au-portal-button span {
+  color: #dfc58e;
+  font-size: 16px;
+}
+
+.au-portal-button:hover {
+  background: #24455d;
+  transform: translateY(-2px);
+}
+
+/* NAVIGATION */
+
+.au-header-nav-area {
+  border-top: 1px solid #f0eee9;
+}
+
+.au-navigation {
+  width: min(1320px, 90%);
+  min-height: 57px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.au-nav-link,
+.au-dropdown-trigger {
+  position: relative;
+  height: 57px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  border: none;
+  padding: 0;
+  background: transparent;
+
+  color: #536271;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: color .2s ease;
+}
+
+.au-nav-link::after,
+.au-dropdown-trigger::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 2px;
+  background: #c5a46d;
+
+  transition: width .25s ease;
+}
+
+.au-nav-link:hover,
+.au-dropdown-trigger:hover {
+  color: #a17c40;
+}
+
+.au-nav-link:hover::after,
+.au-dropdown-trigger:hover::after {
+  width: 100%;
+}
+
+.au-nav-active {
+  color: #a17c40;
+}
+
+.au-nav-active::after {
+  width: 100%;
+}
+
+/* DROPDOWNS */
+
+.au-dropdown {
+  position: relative;
+  height: 57px;
+}
+
+.au-dropdown-trigger {
+  width: 100%;
+}
+
+.au-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -4px;
+  transition: transform .2s ease;
+}
+
+.au-dropdown.is-open .au-chevron {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+
+.au-dropdown-panel {
+  position: absolute;
+  top: 100%;
+  right: -15px;
+
+  width: 260px;
+  padding: 12px;
+
+  background: #fff;
+  border: 1px solid #ece9e1;
+  border-radius: 12px;
+
+  box-shadow: 0 18px 50px rgba(10,28,43,.12);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: .22s ease;
+}
+
+.au-dropdown.is-open .au-dropdown-panel,
+.au-dropdown:hover .au-dropdown-panel,
+.au-dropdown:focus-within .au-dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.au-dropdown-panel a {
+  min-height: 43px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #526273;
+  font-size: 12px;
+  border-radius: 7px;
+
+  transition: .2s ease;
+}
+
+.au-dropdown-panel a:hover {
+  background: #f5f2eb;
+  color: #9c793e;
+}
+
+.au-dropdown-panel a span {
+  color: #c5a46d;
+  font-size: 15px;
+}
+
+/* MOBILE TOGGLE */
+
+.au-mobile-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+
+  border: 1px solid #e5e0d6;
+  border-radius: 9px;
+  background: white;
+  cursor: pointer;
+}
+
+.au-mobile-toggle span {
+  width: 19px;
+  height: 2px;
+  background: #14283b;
+  border-radius: 4px;
+  transition: .2s ease;
+}
+
+.au-mobile-toggle.is-active span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.au-mobile-toggle.is-active span:nth-child(2) {
+  opacity: 0;
+}
+
+.au-mobile-toggle.is-active span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .au-navigation {
+    gap: 20px;
+  }
+
+  .au-brand-copy strong {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 850px) {
+  .au-topbar-inner {
+    justify-content: center;
+  }
+
+  .au-topbar-links {
+    display: none;
+  }
+
+  .au-header-main {
+    height: 76px;
+  }
+
+  .au-mobile-toggle {
+    display: flex;
+  }
+
+  .au-header-nav-area {
+    display: none;
+    border-top: 1px solid #eeeae2;
+  }
+
+  .au-header-nav-area.is-open {
+    display: block;
+  }
+
+  .au-navigation {
+    width: 90%;
+    min-height: auto;
+    padding: 15px 0 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .au-nav-link,
+  .au-dropdown-trigger {
+    width: 100%;
+    height: 49px;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .au-dropdown {
+    width: 100%;
+    height: auto;
+  }
+
+  .au-dropdown-panel {
+    position: static;
+    display: none;
+
+    width: 100%;
+    padding: 5px 12px;
+    margin-bottom: 10px;
+
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+
+    box-shadow: none;
+    background: #f8f7f4;
+    border: none;
+    border-radius: 9px;
+  }
+
+  .au-dropdown.is-open .au-dropdown-panel {
+    display: block;
+  }
+
+  .au-dropdown:hover .au-dropdown-panel {
+    display: none;
+  }
+
+  .au-dropdown.is-open:hover .au-dropdown-panel {
+    display: block;
+  }
+
+  .au-dropdown-panel a {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .au-header-main {
+    width: 92%;
+    gap: 10px;
+  }
+
+  .au-brand-mark {
+    width: 44px;
+    height: 44px;
+    font-size: 25px;
+  }
+
+  .au-brand-copy strong {
+    font-size: 11px;
+  }
+
+  .au-brand-copy small {
+    font-size: 8px;
+  }
+
+  .au-portal-button {
+    padding: 11px;
+    font-size: 10px;
+  }
+
+  .au-portal-button span {
+    display: none;
+  }
+}
