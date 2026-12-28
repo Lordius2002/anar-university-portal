@@ -1,0 +1,230 @@
+
+.admin-categories-page {
+  min-height: 100vh;
+  padding: 38px;
+  background: #f4f6fa;
+  color: #26334a;
+  font-family: "Vazirmatn Variable", sans-serif;
+}
+
+.admin-categories-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-categories-header span {
+  color: #a18455;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.admin-categories-header h1 {
+  margin: 9px 0 5px;
+  color: #101d35;
+  font-size: 27px;
+}
+
+.admin-categories-header p {
+  margin: 0;
+  color: #8490a2;
+  font-size: 13px;
+}
+
+.admin-categories-back {
+  padding: 11px 18px;
+  background: #142541;
+  color: white;
+  border-radius: 8px;
+  font-size: 12px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.admin-categories-back:hover {
+  background: #a18455;
+}
+
+.admin-categories-card {
+  margin-bottom: 22px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e8ecf2;
+  border-radius: 12px;
+}
+
+.admin-categories-card h2 {
+  margin: 0 0 20px;
+  color: #142541;
+  font-size: 16px;
+}
+
+.admin-categories-add {
+  display: flex;
+  gap: 12px;
+}
+
+.admin-categories-add input,
+.admin-category-edit input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #e1e6ee;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.admin-categories-add input:focus,
+.admin-category-edit input:focus {
+  border-color: #a18455;
+}
+
+.admin-categories-add button,
+.admin-category-edit button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #142541;
+  color: white;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-categories-add button:hover,
+.admin-category-edit button:hover {
+  background: #a18455;
+}
+
+.admin-categories-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-categories-title h2 {
+  margin: 0;
+}
+
+.admin-categories-title span {
+  color: #8490a2;
+  font-size: 12px;
+}
+
+.admin-categories-list {
+  margin-top: 20px;
+}
+
+.admin-category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 4px;
+  border-top: 1px solid #edf0f4;
+  color: #344258;
+  font-size: 13px;
+}
+
+.admin-category-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-category-actions button,
+.admin-category-cancel {
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-category-edit-btn {
+  background: #eef3fb;
+  color: #315b91;
+  border-color: #dce6f3 !important;
+}
+
+.admin-category-edit-btn:hover {
+  background: #315b91;
+  color: white;
+}
+
+.admin-category-delete-btn {
+  background: #fff0f0;
+  color: #c34b4b;
+  border-color: #f5dddd !important;
+}
+
+.admin-category-delete-btn:hover {
+  background: #c34b4b;
+  color: white;
+}
+
+.admin-category-edit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.admin-category-cancel {
+  background: #f0f2f5 !important;
+  color: #65738a !important;
+}
+
+.admin-categories-empty {
+  color: #8490a2;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .admin-categories-page {
+    padding: 22px 14px;
+  }
+
+  .admin-categories-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-categories-add,
+  .admin-category-edit {
+    flex-wrap: wrap;
+  }
+
+  .admin-categories-add button {
+    width: 100%;
+  }
+}
+
+.admin-categories-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border: 1px solid #e5dccd;
+  border-radius: 8px;
+  background: #fff;
+  color: #947447;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.admin-categories-back:hover {
+  border-color: #b39360;
+  background: #faf8f4;
+  color: #142541;
+}

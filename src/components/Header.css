@@ -452,3 +452,51 @@
     display: none;
   }
 }
+@media (max-width: 480px) {
+  .au-topbar-inner {
+    width: 92%;
+    min-height: 32px;
+  }
+
+  .au-topbar-label {
+    font-size: 9px;
+  }
+
+  .au-header-main {
+    width: 94%;
+  }
+
+  .au-brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .au-brand-copy {
+    min-width: 0;
+  }
+
+  .au-brand-copy strong {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .au-brand-copy small {
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  .au-header-actions {
+    gap: 7px;
+  }
+
+  .au-portal-button {
+    padding: 10px 8px;
+    white-space: nowrap;
+  }
+
+  .au-mobile-toggle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+}

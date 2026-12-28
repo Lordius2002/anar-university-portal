@@ -1,25 +1,55 @@
-import { useState } from "react";
-import "./Header.css";
 
-type MenuKey = "university" | "education";
+import { useEffect, useState } from "react";
+import {
+  getSiteMenu,
+  type MenuItem,
+} from "../data/menuStorage";
+import "./Header.css";
 
 function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(getSiteMenu);
+
+  useEffect(() => {
+    const refreshMenu = () => {
+      setMenuItems(getSiteMenu());
+    };
+
+    window.addEventListener("anar-menu-updated", refreshMenu);
+    window.addEventListener("storage", refreshMenu);
+
+    return () => {
+      window.removeEventListener("anar-menu-updated", refreshMenu);
+      window.removeEventListener("storage", refreshMenu);
+    };
+  }, []);
 
   const closeMenus = () => {
     setMobileOpen(false);
     setActiveMenu(null);
   };
 
-  const toggleMenu = (menu: MenuKey) => {
-    setActiveMenu((current) => current === menu ? null : menu);
+  const toggleMenu = (menuId: string) => {
+    setActiveMenu((current) => current === menuId ? null : menuId);
   };
+
+  const mainItems = menuItems.filter(
+    (item) => item.enabled && item.location === "main" && item.parentId === null
+  );
+
+  const topItems = menuItems.filter(
+    (item) => item.enabled && item.location === "top"
+  );
+
+  const getChildren = (parentId: string) =>
+    menuItems.filter(
+      (item) => item.enabled && item.location === "main" && item.parentId === parentId
+    );
 
   return (
     <div className="au-header-shell">
 
-      {/* Top information bar */}
       <div className="au-topbar">
         <div className="au-topbar-inner">
           <span className="au-topbar-label">
@@ -27,23 +57,19 @@ function Header() {
           </span>
 
           <div className="au-topbar-links">
-            <a href="#news">اطلاعیه‌ها</a>
-            <a href="#services">خدمات دانشگاه</a>
-            <a href="#contact">ارتباط با ما</a>
+            {topItems.map((item) => (
+              <a key={item.id} href={item.path} onClick={closeMenus}>
+                {item.title}
+              </a>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Main header */}
       <header className="au-header">
-
         <div className="au-header-main">
 
-          <a
-            href="#home"
-            className="au-brand"
-            onClick={closeMenus}
-          >
+          <a href="/" className="au-brand" onClick={closeMenus}>
             <span className="au-brand-mark">A</span>
 
             <span className="au-brand-copy">
@@ -53,11 +79,7 @@ function Header() {
           </a>
 
           <div className="au-header-actions">
-
-            <a
-              href="#services"
-              className="au-portal-button"
-            >
+            <a href="#services" className="au-portal-button">
               سامانه‌های دانشگاه
               <span>↗</span>
             </a>
@@ -74,11 +96,9 @@ function Header() {
               <span />
               <span />
             </button>
-
           </div>
         </div>
 
-        {/* Navigation */}
         <div
           id="au-main-navigation"
           className={`au-header-nav-area ${mobileOpen ? "is-open" : ""}`}
@@ -90,114 +110,66 @@ function Header() {
               if (event.key === "Escape") closeMenus();
             }}
           >
+            {mainItems.map((item) => {
+              const children = getChildren(item.id);
+              const hasChildren = children.length > 0;
 
-            <a
-              href="#home"
-              className="au-nav-link au-nav-active"
-              onClick={closeMenus}
-            >
-              صفحه اصلی
-            </a>
+              if (!hasChildren) {
+                return (
+                  <a
+                    key={item.id}
+                    href={item.path}
+                    className={`au-nav-link ${item.path === "/" ? "au-nav-active" : ""}`}
+                    onClick={closeMenus}
+                  >
+                    {item.title}
+                  </a>
+                );
+              }
 
-            {/* University dropdown */}
-            <div
-              className={`au-dropdown ${activeMenu === "university" ? "is-open" : ""}`}
-              onMouseEnter={() => setActiveMenu("university")}
-              onMouseLeave={() => setActiveMenu(null)}
-            >
-              <button
-                type="button"
-                className="au-dropdown-trigger"
-                aria-haspopup="true"
-                aria-expanded={activeMenu === "university"}
-                aria-controls="au-university-menu"
-                onClick={() => toggleMenu("university")}
-              >
-                دانشگاه
-                <span className="au-chevron" />
-              </button>
+              return (
+                <div
+                  key={item.id}
+                  className={`au-dropdown ${activeMenu === item.id ? "is-open" : ""}`}
+                  onMouseEnter={() => {
+  if (window.matchMedia("(min-width: 851px)").matches) {
+    setActiveMenu(item.id);
+  }
+}}
+onMouseLeave={() => {
+  if (window.matchMedia("(min-width: 851px)").matches) {
+    setActiveMenu(null);
+  }
+}}
+                >
+                  <button
+                    type="button"
+                    className="au-dropdown-trigger"
+                    aria-haspopup="true"
+                    aria-expanded={activeMenu === item.id}
+                    onClick={() => toggleMenu(item.id)}
+                  >
+                    {item.title}
+                    <span className="au-chevron" />
+                  </button>
 
-              <div
-                id="au-university-menu"
-                className="au-dropdown-panel"
-              >
-                <a href="#about" onClick={closeMenus}>
-                  معرفی واحد <span>↗</span>
-                </a>
-
-                <a href="#about" onClick={closeMenus}>
-                  ریاست دانشگاه <span>↗</span>
-                </a>
-
-                <a href="#about" onClick={closeMenus}>
-                  معاونت‌ها <span>↗</span>
-                </a>
-
-                <a href="#about" onClick={closeMenus}>
-                  اعضای هیئت علمی <span>↗</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Education dropdown */}
-            <div
-              className={`au-dropdown ${activeMenu === "education" ? "is-open" : ""}`}
-              onMouseEnter={() => setActiveMenu("education")}
-              onMouseLeave={() => setActiveMenu(null)}
-            >
-              <button
-                type="button"
-                className="au-dropdown-trigger"
-                aria-haspopup="true"
-                aria-expanded={activeMenu === "education"}
-                aria-controls="au-education-menu"
-                onClick={() => toggleMenu("education")}
-              >
-                آموزش و دانشجویی
-                <span className="au-chevron" />
-              </button>
-
-              <div
-                id="au-education-menu"
-                className="au-dropdown-panel"
-              >
-                <a href="#services" onClick={closeMenus}>
-                  رشته‌های تحصیلی <span>↗</span>
-                </a>
-
-                <a href="#services" onClick={closeMenus}>
-                  فرم‌ها و آیین‌نامه‌ها <span>↗</span>
-                </a>
-
-                <a href="#services" onClick={closeMenus}>
-                  خدمات دانشجویی <span>↗</span>
-                </a>
-
-                <a href="#services" onClick={closeMenus}>
-                  سامانه‌های دانشگاه <span>↗</span>
-                </a>
-              </div>
-            </div>
-
-            <a
-              href="#news"
-              className="au-nav-link"
-              onClick={closeMenus}
-            >
-              اخبار و اطلاعیه‌ها
-            </a>
-
-            <a
-              href="#contact"
-              className="au-nav-link"
-              onClick={closeMenus}
-            >
-              تماس با ما
-            </a>
-
+                  <div className="au-dropdown-panel">
+                    {children.map((child) => (
+                      <a
+                        key={child.id}
+                        href={child.path}
+                        onClick={closeMenus}
+                      >
+                        {child.title}
+                        <span>↗</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </nav>
         </div>
-
       </header>
     </div>
   );
