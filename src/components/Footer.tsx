@@ -2,7 +2,11 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="brand">
-        <span className="brand-mark">A</span>
+        <img
+          src="/images/azad-logo.png"
+          alt="لوگوی دانشگاه آزاد اسلامی"
+          className="footer-logo"
+        />
 
         <span>
           <strong>دانشگاه آزاد اسلامی</strong>
@@ -14,7 +18,7 @@ function Footer() {
         تمامی حقوق متعلق به دانشگاه آزاد اسلامی واحد انار است.
       </p>
 
-      <span className="footer-en">
+      <span className="fooزter-en">
         ANAR UNIVERSITY © 2026
       </span>
     </footer>
