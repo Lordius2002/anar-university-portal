@@ -1579,3 +1579,162 @@ main {
     font-size: 24px;
   }
 }
+/* CONTACT SECTION */
+.contact-section {
+  padding: 85px 8%;
+  background: #f7f6f2;
+  border-top: 1px solid #e6e1d6;
+  color: #192f40;
+}
+
+.contact-section__header {
+  max-width: 650px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.contact-section__header h2 {
+  margin: 12px 0;
+  color: #10283b;
+  font-size: 30px;
+  font-weight: 850;
+}
+
+.contact-section__header p {
+  color: #788793;
+  font-size: 13px;
+  line-height: 2.4;
+}
+
+.contact-section__grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.contact-section__card {
+  padding: 30px 24px;
+  background: #fff;
+  border: 1px solid #e9e6de;
+  border-radius: 14px;
+  transition: .25s ease;
+}
+
+.contact-section__card:hover {
+  transform: translateY(-5px);
+  border-color: #c5a46d;
+  box-shadow: 0 15px 35px #10283b12;
+}
+
+.contact-section__icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f5efe3;
+  color: #a58248;
+  font-size: 25px;
+}
+
+.contact-section__card h3 {
+  margin: 22px 0 10px;
+  color: #10283b;
+  font-size: 16px;
+}
+
+.contact-section__card p {
+  min-height: 65px;
+  margin: 0 0 20px;
+  color: #788793;
+  font-size: 12px;
+  line-height: 2.2;
+}
+
+.contact-section__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #a58248;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.contact-section__link:hover {
+  color: #10283b;
+}
+
+.contact-section__bottom {
+  max-width: 1100px;
+  margin: 45px auto 0;
+  padding: 30px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #10283b, #1c3c53);
+  color: #fff;
+}
+
+.contact-section__bottom > div > span {
+  color: #e8d7b4;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.contact-section__bottom h3 {
+  margin: 10px 0 0;
+  font-size: 20px;
+}
+
+.contact-section__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 20px;
+  border-radius: 8px;
+  background: #c5a46d;
+  color: #10283b;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+
+.contact-section__button:hover {
+  background: #e8d7b4;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+  .contact-section {
+    padding: 60px 6%;
+  }
+
+  .contact-section__header h2 {
+    font-size: 24px;
+  }
+
+  .contact-section__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .contact-section__card {
+    padding: 24px;
+  }
+
+  .contact-section__card p {
+    min-height: auto;
+  }
+
+  .contact-section__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 25px;
+  }
+}
