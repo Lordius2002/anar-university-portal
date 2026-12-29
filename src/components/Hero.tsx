@@ -1,3 +1,4 @@
+
 function Hero() {
   return (
     <section className="hero-premium" id="home">
@@ -41,12 +42,12 @@ function Hero() {
 
       <div className="hero-premium__visual">
         <img
-          src="https://images.unsplash.com/photo-1741529189646-056bf8ea92cd?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
-          alt="تصویر نمونه معماری یک ساختمان دانشگاهی"
+          src="/images/university-gate.webp"
+          alt="سردر دانشگاه آزاد اسلامی واحد انار"
         />
 
         <div className="hero-premium__image-label">
-          نمونه تصویر دانشگاهی
+          دانشگاه آزاد اسلامی واحد انار
         </div>
 
         <div className="hero-premium__floating">

@@ -70,8 +70,9 @@ function Header() {
         <div className="au-header-main">
 
           <a href="/" className="au-brand" onClick={closeMenus}>
-            <span className="au-brand-mark">A</span>
-
+<span className="au-brand-mark">
+  <img src="/images/azad-logo.png" alt="نشان دانشگاه آزاد اسلامی" />
+</span>
             <span className="au-brand-copy">
               <strong>دانشگاه آزاد اسلامی</strong>
               <small>ANAR UNIVERSITY · ANAR BRANCH</small>

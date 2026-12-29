@@ -1,3 +1,4 @@
+
 function ContactBanner() {
   return (
     <section className="contact-banner" id="contact">
@@ -6,7 +7,7 @@ function ContactBanner() {
         <h2>آینده را با هم می‌سازیم.</h2>
       </div>
 
-      <a href="#" className="button-primary">
+      <a href="/#contact" className="button-primary">
         ارتباط با دانشگاه <span>←</span>
       </a>
     </section>

@@ -55,7 +55,7 @@ const defaultSiteMenu: MenuItem[] = [
   {
     id: "services",
     title: "خدمات دانشجویی",
-    path: "#services",
+    path: "/#services",
     enabled: true,
     parentId: "education",
     location: "main",
@@ -71,7 +71,7 @@ const defaultSiteMenu: MenuItem[] = [
   {
     id: "contact",
     title: "تماس با ما",
-    path: "#contact",
+    path: "/#contact",
     enabled: true,
     parentId: null,
     location: "main",

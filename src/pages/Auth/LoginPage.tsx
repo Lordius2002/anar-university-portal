@@ -1,73 +1,114 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { supabase } from "../../lib/supabase";
+
+const AUTH_KEY = "anar-admin-login";
 
 function LoginPage() {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
+  function handleLogin(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    setLoading(true);
     setError("");
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    if (username === "admin" && password === "admin") {
+      localStorage.setItem(AUTH_KEY, "true");
+      navigate("/admin", { replace: true });
+      return;
+    }
 
-    setLoading(false);
-
-if (error) {
-  setError(error.message);
-  return;
-}
-
-    navigate("/admin");
+    setError("نام کاربری یا رمز عبور اشتباه است.");
   }
 
   return (
     <main className="login-page" dir="rtl">
+      <div className="login-decoration login-decoration--one" />
+      <div className="login-decoration login-decoration--two" />
+
       <form className="login-card" onSubmit={handleLogin}>
-        <div className="login-logo">A</div>
+        <div className="login-brand">
+          <div className="login-logo">
+            <img
+              src="/images/azad-logo.png"
+              alt="لوگوی دانشگاه آزاد اسلامی"
+            />
+          </div>
 
-        <h1>ورود به پنل مدیریت</h1>
-        <p>دانشگاه آزاد اسلامی واحد انار</p>
+          <span>ANAR UNIVERSITY</span>
+        </div>
 
-        <label htmlFor="email">ایمیل مدیر</label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          placeholder="ایمیل خود را وارد کنید"
-          required
-        />
+        <div className="login-heading">
+          <span className="login-eyebrow">ADMINISTRATION PANEL</span>
+          <h1>خوش آمدید</h1>
+          <p>برای ورود به پنل مدیریت اطلاعات خود را وارد کنید.</p>
+        </div>
 
-        <label htmlFor="password">رمز عبور</label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          placeholder="رمز عبور خود را وارد کنید"
-          required
-        />
+        <div className="login-form-group">
+          <label htmlFor="username">نام کاربری</label>
+          <div className="login-input-wrapper">
+            <span className="login-input-icon">♙</span>
+            <input
+              id="username"
+              type="text"
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+              placeholder="نام کاربری خود را وارد کنید"
+              autoComplete="username"
+              required
+            />
+          </div>
+        </div>
 
-        {error && <div className="login-error">{error}</div>}
+        <div className="login-form-group">
+          <label htmlFor="password">رمز عبور</label>
+          <div className="login-input-wrapper">
+            <span className="login-input-icon">◇</span>
+            <input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="رمز عبور خود را وارد کنید"
+              autoComplete="current-password"
+              required
+            />
 
-        <button type="submit" disabled={loading}>
-          {loading ? "در حال ورود..." : "ورود به پنل"}
+            <button
+              type="button"
+              className="login-password-toggle"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? "مخفی کردن رمز" : "نمایش رمز"}
+            >
+              {showPassword ? "مخفی" : "نمایش"}
+            </button>
+          </div>
+        </div>
+
+        {error && (
+          <div className="login-error">
+            {error}
+          </div>
+        )}
+
+        <button type="submit" className="login-submit">
+          ورود به پنل مدیریت
+          <span>←</span>
         </button>
 
-        <Link to="/">بازگشت به وب‌سایت</Link>
+        <div className="login-footer">
+          <Link to="/">بازگشت به وب‌سایت</Link>
+          <span>دانشگاه آزاد اسلامی واحد انار</span>
+        </div>
       </form>
+
+      <div className="login-copyright">
+        ANAR UNIVERSITY · MANAGEMENT SYSTEM
+      </div>
     </main>
   );
 }
